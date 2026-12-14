@@ -1,19 +1,35 @@
-// 6. notificacionesExpo.ts
-import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import type { AvisoLocal, ProveedorNotificaciones } from '../contratos';
 
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowBanner: true,
-    shouldShowList: true,
-    shouldPlaySound: false,
-    shouldSetBadge: false,
-  }),
-});
+type ModuloNotificaciones = typeof import('expo-notifications');
+
+let moduloCache: ModuloNotificaciones | null | undefined;
+
+function cargarNotificaciones(): ModuloNotificaciones | null {
+  if (moduloCache !== undefined) return moduloCache;
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const mod = require('expo-notifications') as ModuloNotificaciones;
+    mod.setNotificationHandler({
+      handleNotification: async () => ({
+        shouldShowBanner: true,
+        shouldShowList: true,
+        shouldPlaySound: false,
+        shouldSetBadge: false,
+      }),
+    });
+    moduloCache = mod;
+  } catch {
+    moduloCache = null;
+  }
+  return moduloCache;
+}
 
 export class NotificacionesExpo implements ProveedorNotificaciones {
   async pedirPermiso(): Promise<boolean> {
+    const Notifications = cargarNotificaciones();
+    if (!Notifications) return false;
+
     if (Platform.OS === 'android') {
       await Notifications.setNotificationChannelAsync('general', {
         name: 'Avisos generales',
@@ -26,6 +42,9 @@ export class NotificacionesExpo implements ProveedorNotificaciones {
   }
 
   async programar({ titulo, cuerpo, segundos }: AvisoLocal): Promise<void> {
+    const Notifications = cargarNotificaciones();
+    if (!Notifications) return;
+
     await Notifications.scheduleNotificationAsync({
       content: { title: titulo, body: cuerpo },
       trigger:
