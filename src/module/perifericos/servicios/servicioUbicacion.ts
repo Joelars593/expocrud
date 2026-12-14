@@ -1,0 +1,26 @@
+// 1. servicioUbicacion.ts
+import type { ProveedorUbicacion, PuntoGps } from '../contratos';
+import { ErrorPeriferico } from '../contratos/errores';
+
+export class ServicioUbicacion {
+  constructor(private readonly proveedor: ProveedorUbicacion) {}
+
+  async obtenerPosicionActual(): Promise<PuntoGps> {
+    const permiso = await this.proveedor.pedirPermiso();
+    if (permiso === 'bloqueado') {
+      throw new ErrorPeriferico(
+        'El permiso de ubicación está bloqueado. Actívalo en los Ajustes del teléfono.',
+        true,
+      );
+    }
+    if (permiso === 'denegado') {
+      throw new ErrorPeriferico('Necesitamos el permiso de ubicación para usar tu posición.');
+    }
+
+    try {
+      return await this.proveedor.leerPosicion();
+    } catch {
+      throw new ErrorPeriferico('No se pudo leer el GPS. Revisa que la ubicación esté encendida.');
+    }
+  }
+}

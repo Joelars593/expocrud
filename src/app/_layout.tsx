@@ -1,17 +1,32 @@
-﻿import { Stack } from "expo-router";
-import { colores } from "@/shared/theme/colores";
+﻿import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { AnimatedSplashOverlay } from '@/components/animated-icon';
+import { SesionProvider, useSesion } from '@/module/cuentas/SesionProvider';
 
-export default function RootLayout() {
+SplashScreen.preventAutoHideAsync();
+
+function Rutas() {
+  const { cargando, autenticado } = useSesion();
+  if (cargando) return null;
+
   return (
-    <Stack
-      screenOptions={{
-        headerStyle: { backgroundColor: colores.primario },
-        headerTintColor: colores.sobrePrimario,
-      }}
-    >
-      <Stack.Screen name="index" options={{ title: "Mis Recetas" }} />
-      <Stack.Screen name="recetas/nuevo" options={{ title: "Registrar receta" }} />
-      <Stack.Screen name="recetas/[id]" options={{ title: "Editar receta" }} />
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Protected guard={autenticado}>
+        <Stack.Screen name="(app)" />
+      </Stack.Protected>
+      <Stack.Protected guard={!autenticado}>
+        <Stack.Screen name="login" />
+        <Stack.Screen name="registro" />
+      </Stack.Protected>
     </Stack>
+  );
+}
+
+export default function LayoutRaiz() {
+  return (
+    <SesionProvider>
+      <AnimatedSplashOverlay />
+      <Rutas />
+    </SesionProvider>
   );
 }
