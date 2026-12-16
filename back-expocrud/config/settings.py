@@ -45,11 +45,12 @@ INSTALLED_APPS = [
     "corsheaders",
     "apps.nucleo",
     "apps.cuentas",
-    "apps.sitios",
+    "apps.recetas",
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -111,6 +112,7 @@ MEDIA_ROOT = BASE_DIR / "media"
 FOTO_MAX_BYTES = 2 * 1024 * 1024
 
 CORS_ALLOWED_ORIGINS = leer_lista("CORS_ALLOWED_ORIGINS")
+CORS_ALLOW_ALL_ORIGINS = DEBUG
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework_simplejwt.authentication.JWTAuthentication"],
@@ -133,7 +135,7 @@ SIMPLE_JWT = {
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "API Recetario Móvil",
-    "DESCRIPTION": "Backend de la app móvil: cuentas con JWT y CRUD de sitios patrimoniales por usuario.",
+    "DESCRIPTION": "Backend de la app móvil: cuentas con JWT y CRUD de recetas personales por usuario.",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "SWAGGER_UI_DIST": "SIDECAR",
