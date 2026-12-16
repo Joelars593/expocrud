@@ -97,11 +97,7 @@
         "asyncRoutes": {
           "web": true
         }
-      },
-      "eas": {
-        "projectId": "ccb3ef61-5c90-4e74-ab89-e21b48c7b2e3"
       }
-    },
-    "owner": "joelinsano777"
+    }
   }
 }
