@@ -1,4 +1,4 @@
-﻿{
+{
   "cli": {
     "version": ">= 16.0.0",
     "appVersionSource": "local"
@@ -8,9 +8,6 @@
       "distribution": "internal",
       "android": {
         "buildType": "apk"
-      },
-      "env": {
-        "EXPO_PUBLIC_API_URL": "http://192.168.43.208:8000/api"
       }
     },
     "production": {

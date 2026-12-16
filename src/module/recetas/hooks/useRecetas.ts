@@ -44,6 +44,7 @@ export function useRecetas(servicio: ServicioRecetas = servicioRecetas) {
   );
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void cargar(1);
   }, [cargar]);
 

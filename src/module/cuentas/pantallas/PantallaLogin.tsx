@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link } from 'expo-router';
+import { Link, router, useFocusEffect, type Href } from 'expo-router';
 import { Controller, useForm } from 'react-hook-form';
 import {
   KeyboardAvoidingView,
@@ -13,16 +13,24 @@ import {
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
+import { obtenerUrlApiActual } from '@/module/compartido/api/configuracionApi';
 import { Boton } from '@/module/compartido/componentes/Boton';
 import { aplicarErrorServidor } from '@/module/compartido/utilidades/errores';
 import { esquemaLogin, type CamposLogin } from '../esquemas';
 import { useSesion } from '../SesionProvider';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 
 export function PantallaLogin() {
   const { iniciarSesion } = useSesion();
   const [errorGeneral, setErrorGeneral] = useState<string | null>(null);
+  const [servidor, setServidor] = useState('');
   const esOscuro = useColorScheme() === 'dark';
+
+  useFocusEffect(
+    useCallback(() => {
+      setServidor(obtenerUrlApiActual());
+    }, []),
+  );
 
   const fondoTarjeta = esOscuro ? '#1E293B' : '#FFFFFF';
   const bordeTarjeta = esOscuro ? '#334155' : '#E2E8F0';
@@ -138,6 +146,17 @@ export function PantallaLogin() {
             <Boton titulo="Entrar a mi recetario" cargando={isSubmitting} alPresionar={() => void enviar()} />
           </View>
 
+          <View style={estilos.servidor}>
+            <ThemedText type="small" themeColor="textSecondary">
+              Servidor: {servidor || 'Sin configurar'}
+            </ThemedText>
+            <Boton
+              titulo="Configurar servidor"
+              secundario
+              alPresionar={() => router.push('/servidor' as Href)}
+            />
+          </View>
+
           <View style={estilos.pie}>
             <ThemedText type="small" themeColor="textSecondary">
               ¿Aún no tienes tu recetario?{' '}
@@ -191,6 +210,7 @@ const estilos = StyleSheet.create({
     borderWidth: 1,
     fontSize: 15,
   },
+  servidor: { gap: Spacing.two },
   pie: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center' },
   enlace: { color: '#C2410C', fontWeight: '700' },
   error: { color: '#DC2626', fontSize: 13 },

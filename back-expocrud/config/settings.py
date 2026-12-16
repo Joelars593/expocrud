@@ -1,5 +1,4 @@
 import os
-import socket
 import sys
 from datetime import timedelta
 from pathlib import Path
@@ -15,21 +14,12 @@ def leer_lista(nombre):
     return [valor.strip() for valor in os.getenv(nombre, "").split(",") if valor.strip()]
 
 
-def ip_red_local():
-    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as conexion:
-        try:
-            conexion.connect(("192.0.2.1", 80))
-            return conexion.getsockname()[0]
-        except OSError:
-            return "127.0.0.1"
-
-
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 DEBUG = os.getenv("DJANGO_DEBUG", "False") == "True"
 ALLOWED_HOSTS = leer_lista("DJANGO_ALLOWED_HOSTS")
 
 if DEBUG:
-    ALLOWED_HOSTS += [ip_red_local(), "10.0.2.2"]
+    ALLOWED_HOSTS = ["*"]
 
 INSTALLED_APPS = [
     "django.contrib.admin",

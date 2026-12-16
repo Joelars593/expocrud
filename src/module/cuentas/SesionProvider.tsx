@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { inicializarConfiguracionApi } from '@/module/compartido/api/configuracionApi';
 import { configurarAutorizacion } from '@/module/compartido/api/clienteHttp';
 import type { GestorSesion } from './gestorSesion';
 import { gestorSesion } from './sesion';
@@ -32,7 +33,9 @@ export function SesionProvider({
     });
 
     const dejarDeEscuchar = gestor.suscribir(setAutenticado);
-    gestor.restaurar().finally(() => setCargando(false));
+    Promise.all([gestor.restaurar(), inicializarConfiguracionApi()])
+      .catch(() => null)
+      .finally(() => setCargando(false));
 
     return () => {
       dejarDeEscuchar();

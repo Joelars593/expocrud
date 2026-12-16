@@ -1,4 +1,5 @@
 import * as Notifications from 'expo-notifications';
+import { AndroidImportance } from 'expo-notifications';
 import { Platform } from 'react-native';
 import type { AvisoLocal, ProveedorNotificaciones } from '../contratos';
 
@@ -19,7 +20,7 @@ export class NotificacionesExpo implements ProveedorNotificaciones {
     if (Platform.OS === 'android') {
       await Notifications.setNotificationChannelAsync('general', {
         name: 'Avisos generales',
-        importance: Notifications.AndroidImportance.DEFAULT,
+        importance: AndroidImportance.DEFAULT,
       });
     }
     const actual = await Notifications.getPermissionsAsync();

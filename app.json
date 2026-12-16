@@ -83,7 +83,10 @@
             "usesCleartextTraffic": true
           }
         }
-      ]
+      ],
+      "expo-image",
+      "expo-status-bar",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,
@@ -96,7 +99,7 @@
         }
       },
       "eas": {
-        "projectId": "35b5ec10-4fec-44e8-a3dc-027e3b2564f1"
+        "projectId": "ccb3ef61-5c90-4e74-ab89-e21b48c7b2e3"
       }
     },
     "owner": "joelinsano777"

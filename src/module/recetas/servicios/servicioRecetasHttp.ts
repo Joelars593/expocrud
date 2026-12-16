@@ -21,12 +21,25 @@ export function armarConsulta(filtros: FiltrosRecetas = {}): string {
 }
 
 async function adjuntarFoto(formulario: FormData, foto: FotoParaSubir): Promise<void> {
+  const esPng = foto.tipo === 'image/png' || foto.nombre.toLowerCase().endsWith('.png');
+  const tipoNormalizado = esPng ? 'image/png' : 'image/jpeg';
+  const nombreNormalizado = foto.nombre?.trim()
+    ? foto.nombre
+    : esPng
+      ? 'receta.png'
+      : 'receta.jpg';
+
   if (Platform.OS === 'web') {
     const respuesta = await fetch(foto.uri);
-    formulario.append('foto', await respuesta.blob(), foto.nombre);
+    formulario.append('foto', await respuesta.blob(), nombreNormalizado);
     return;
   }
-  formulario.append('foto', { uri: foto.uri, name: foto.nombre, type: foto.tipo } as unknown as Blob);
+
+  formulario.append('foto', {
+    uri: foto.uri,
+    name: nombreNormalizado,
+    type: tipoNormalizado,
+  } as unknown as Blob);
 }
 
 export const servicioRecetasHttp: ServicioRecetas = {

@@ -8,7 +8,10 @@ export function useSacudida(
   servicio: ServicioMovimientoContrato = servicioMovimiento,
 ) {
   const accionActual = useRef(accion);
-  accionActual.current = accion;
+
+  useEffect(() => {
+    accionActual.current = accion;
+  }, [accion]);
 
   useEffect(() => {
     if (!activo) return;

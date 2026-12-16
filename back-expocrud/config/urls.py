@@ -1,11 +1,19 @@
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
+from django.http import JsonResponse
 from django.urls import include, path
 from django.views.generic import RedirectView
+from django.views.decorators.http import require_GET
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
+@require_GET
+def estado(request):
+    return JsonResponse({"estado": "ok"})
+
+
 urlpatterns = [
+    path("api/estado/", estado, name="estado"),
     path("admin/", admin.site.urls),
     path("api/auth/", include("apps.cuentas.urls")),
     path("api/recetas/", include("apps.recetas.urls")),

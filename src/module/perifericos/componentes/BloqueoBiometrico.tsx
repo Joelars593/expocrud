@@ -25,8 +25,14 @@ export function BloqueoBiometrico({ children, alSalir, servicio = servicioBiomet
   }, [servicio]);
 
   useEffect(() => {
-    void verificar();
-  }, [verificar]);
+    let vigente = true;
+    void servicio.desbloquear().then((resultado) => {
+      if (vigente) setEstado(resultado === 'rechazado' ? 'bloqueado' : 'abierto');
+    });
+    return () => {
+      vigente = false;
+    };
+  }, [servicio]);
 
   if (estado === 'abierto') return <>{children}</>;
 

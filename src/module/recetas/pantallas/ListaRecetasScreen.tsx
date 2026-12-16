@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { useEffect } from 'react';
 import {
   ActivityIndicator,
@@ -141,6 +141,7 @@ export function ListaRecetasScreen() {
           <View style={estilos.centro}>
             <ThemedText style={estilos.error}>{error}</ThemedText>
             <Boton titulo="Reintentar" alPresionar={() => void recargar()} />
+            <Boton titulo="Cambiar servidor" secundario alPresionar={() => router.push('/servidor' as Href)} />
           </View>
         ) : cargando ? (
           <View style={estilos.centro}>
@@ -160,7 +161,7 @@ export function ListaRecetasScreen() {
               <View style={[estilos.vacio, { backgroundColor: fondoInput, borderColor: bordeInput }]}>
                 <ThemedText type="subtitle">Tu recetario está vacío</ThemedText>
                 <ThemedText type="small" themeColor="textSecondary">
-                  Presiona "+ Nueva receta" para registrar tu primer plato con ingredientes y foto.
+                  Presiona «+ Nueva receta» para registrar tu primer plato con ingredientes y foto.
                 </ThemedText>
               </View>
             }

@@ -1,4 +1,4 @@
-﻿import { Stack } from 'expo-router';
+import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import { SesionProvider, useSesion } from '@/module/cuentas/SesionProvider';
@@ -18,6 +18,7 @@ function Rutas() {
         <Stack.Screen name="login" />
         <Stack.Screen name="registro" />
       </Stack.Protected>
+      <Stack.Screen name="servidor" />
     </Stack>
   );
 }
