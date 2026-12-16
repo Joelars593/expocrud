@@ -33,12 +33,12 @@ export function BloqueoBiometrico({ children, alSalir, servicio = servicioBiomet
   return (
     <ThemedView style={estilos.pantalla}>
       {estado === 'verificando' ? (
-        <ActivityIndicator />
+        <ActivityIndicator color="#C2410C" />
       ) : (
         <View style={estilos.caja}>
-          <ThemedText type="subtitle">App bloqueada</ThemedText>
+          <ThemedText type="subtitle">Recetario bloqueado</ThemedText>
           <ThemedText type="small" themeColor="textSecondary">
-            Confirma tu identidad para continuar.
+            Confirma tu identidad con huella o rostro para acceder a tus recetas.
           </ThemedText>
           <Boton titulo="Reintentar" alPresionar={() => void verificar()} />
           <Boton titulo="Cerrar sesión" peligro alPresionar={alSalir} />

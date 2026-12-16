@@ -1,15 +1,15 @@
 {
   "expo": {
-    "name": "ruta-patrimonial",
-    "slug": "ruta-patrimonial",
+    "name": "recetario-movil",
+    "slug": "recetario-movil",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "rutapatrimonial",
+    "scheme": "recetario",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon",
-      "bundleIdentifier": "ec.edu.yavirac.rutapatrimonial",
+      "bundleIdentifier": "ec.edu.yavirac.recetario",
       "infoPlist": {
         "NSFaceIDUsageDescription": "Se usa para confirmar tu identidad al abrir la app."
       }
@@ -22,7 +22,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "ec.edu.yavirac.rutapatrimonial",
+      "package": "ec.edu.yavirac.recetario",
       "versionCode": 1,
       "permissions": [
         "android.permission.CAMERA",
@@ -52,21 +52,21 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Ruta Patrimonial usa la cámara para escanear códigos QR y de barras.",
+          "cameraPermission": "Recetario Móvil usa la cámara para escanear códigos QR y de barras.",
           "recordAudioAndroid": false
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "Ruta Patrimonial accede a tus fotos para adjuntarlas a un sitio.",
-          "cameraPermission": "Ruta Patrimonial usa la cámara para fotografiar sitios."
+          "photosPermission": "Recetario Móvil accede a tus fotos para adjuntarlas a un sitio.",
+          "cameraPermission": "Recetario Móvil usa la cámara para fotografiar sitios."
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Ruta Patrimonial usa tu ubicación para registrar las coordenadas de un sitio."
+          "locationWhenInUsePermission": "Recetario Móvil usa tu ubicación para registrar las coordenadas de un sitio."
         }
       ],
       [

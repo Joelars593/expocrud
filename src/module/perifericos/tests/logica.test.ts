@@ -7,7 +7,7 @@ const ID = '3f2b8c1e-5a4d-4e6f-9a1b-0c2d3e4f5a6b';
 
 describe('interpretarCodigo', () => {
   it('reconoce el enlace de un sitio', () => {
-    expect(interpretarCodigo(`rutapatrimonial://sitio/${ID}`)).toEqual({ tipo: 'sitio', id: ID });
+    expect(interpretarCodigo(`recetario://sitio/${ID}`)).toEqual({ tipo: 'sitio', id: ID });
   });
 
   it('acepta un UUID suelto (en mayúsculas lo normaliza)', () => {
@@ -19,7 +19,7 @@ describe('interpretarCodigo', () => {
   });
 
   it('un enlace con id inválido NO abre un sitio', () => {
-    expect(interpretarCodigo('rutapatrimonial://sitio/123').tipo).toBe('busqueda');
+    expect(interpretarCodigo('recetario://sitio/123').tipo).toBe('busqueda');
   });
 
   it('texto vacío no hace nada', () => {

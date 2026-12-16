@@ -5,7 +5,7 @@ export type CodigoLeido =
   | { tipo: 'vacio' };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const ENLACE_SITIO = /^rutapatrimonial:\/\/sitio\/([^/?#\s]+)\/?$/i;
+const ENLACE_SITIO = /^recetario:\/\/sitio\/([^/?#\s]+)\/?$/i;
 
 export function interpretarCodigo(contenido: string): CodigoLeido {
   const texto = contenido.trim();
@@ -17,5 +17,5 @@ export function interpretarCodigo(contenido: string): CodigoLeido {
 }
 
 export function enlaceDeSitio(id: string): string {
-  return `rutapatrimonial://sitio/${id}`;
+  return `recetario://sitio/${id}`;
 }

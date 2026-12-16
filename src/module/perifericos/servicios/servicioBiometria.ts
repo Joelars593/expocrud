@@ -7,7 +7,7 @@ export class ServicioBiometria {
 
   async desbloquear(): Promise<ResultadoBiometria> {
     if (!(await this.proveedor.disponible())) return 'omitido';
-    const ok = await this.proveedor.autenticar('Confirma tu identidad para abrir Ruta Patrimonial');
+    const ok = await this.proveedor.autenticar('Confirma tu identidad para abrir Recetario Móvil');
     return ok ? 'autenticado' : 'rechazado';
   }
 }

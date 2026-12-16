@@ -1,4 +1,4 @@
-import * as SecureStore from 'expo-secure-store';
+import * as SecureStore from '@/module/compartido/almacenSeguro';
 import type { AlmacenTokens, Tokens } from './tokens';
 
 const CLAVE = 'ruta_patrimonial_tokens';

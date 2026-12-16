@@ -132,7 +132,7 @@ SIMPLE_JWT = {
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "API Ruta Patrimonial",
+    "TITLE": "API Recetario Móvil",
     "DESCRIPTION": "Backend de la app móvil: cuentas con JWT y CRUD de sitios patrimoniales por usuario.",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
