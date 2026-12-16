@@ -1,0 +1,4 @@
+back-expocrud/
+.venv/
+node_modules/
+.git/
