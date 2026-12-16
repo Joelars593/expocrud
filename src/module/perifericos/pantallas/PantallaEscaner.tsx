@@ -21,11 +21,10 @@ export function PantallaEscaner() {
     if (codigo.tipo === 'vacio') return;
     leido.current = true;
     void haptico.exito();
-
-    if (codigo.tipo === 'sitio') {
-      router.replace({ pathname: '/sitios/[id]', params: { id: codigo.id } });
+    if (codigo.tipo === 'receta') {
+      router.replace({ pathname: '/recetas/[id]', params: { id: codigo.id } });
     } else {
-      router.replace({ pathname: '/sitios', params: { buscar: codigo.texto } });
+      router.replace({ pathname: '/recetas', params: { buscar: codigo.texto } });
     }
   };
 
@@ -36,7 +35,7 @@ export function PantallaEscaner() {
       <ThemedView style={estilos.centro}>
         <View style={estilos.caja}>
           <ThemedText type="small">
-            Necesitamos la cámara para escanear códigos QR y de barras.
+            Necesitamos la cámara para escanear códigos QR de recetas e ingredientes.
           </ThemedText>
           {permiso.canAskAgain ? (
             <Boton titulo="Permitir cámara" alPresionar={() => void pedirPermiso()} />
@@ -58,11 +57,11 @@ export function PantallaEscaner() {
       />
       <View style={estilos.pie}>
         <ThemedText type="small" themeColor="textSecondary">
-          Apunta al código QR de un sitio o a un código de barras.
+          Apunta al código QR de una receta o al código de barras de un ingrediente.
         </ThemedText>
         <Boton
           titulo="Cancelar"
-          alPresionar={() => (router.canGoBack() ? router.back() : router.replace('/sitios'))}
+          alPresionar={() => (router.canGoBack() ? router.back() : router.replace('/recetas'))}
         />
       </View>
     </ThemedView>

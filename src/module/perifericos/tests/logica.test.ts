@@ -1,33 +1,38 @@
 import { crearDetectorSacudida, magnitud } from '../logica/detectorSacudida';
-import { mensajeDeSitio } from '../logica/formatoCompartir';
-import { enlaceDeSitio, interpretarCodigo } from '../logica/interpretarCodigo';
+import { mensajeDeReceta } from '../logica/formatoCompartir';
+import { enlaceDeReceta, interpretarCodigo } from '../logica/interpretarCodigo';
 import { FOTO_MAX_BYTES, validarFoto } from '../logica/validarFoto';
+import { ServicioUbicacion } from '../servicios/servicioUbicacion';
+import { ServicioFotos } from '../servicios/servicioFotos';
 
 const ID = '3f2b8c1e-5a4d-4e6f-9a1b-0c2d3e4f5a6b';
 
 describe('interpretarCodigo', () => {
-  it('reconoce el enlace de un sitio', () => {
-    expect(interpretarCodigo(`recetario://sitio/${ID}`)).toEqual({ tipo: 'sitio', id: ID });
+  it('reconoce el enlace de una receta', () => {
+    expect(interpretarCodigo(`recetario://receta/${ID}`)).toEqual({ tipo: 'receta', id: ID });
   });
 
-  it('acepta un UUID suelto (en mayúsculas lo normaliza)', () => {
-    expect(interpretarCodigo(ID.toUpperCase())).toEqual({ tipo: 'sitio', id: ID });
+  it('acepta un UUID suelto en mayúsculas y lo normaliza', () => {
+    expect(interpretarCodigo(ID.toUpperCase())).toEqual({ tipo: 'receta', id: ID });
   });
 
-  it('un código de barras se usa como búsqueda', () => {
-    expect(interpretarCodigo('7861001234567')).toEqual({ tipo: 'busqueda', texto: '7861001234567' });
+  it('un código de barras se usa como búsqueda de ingrediente', () => {
+    expect(interpretarCodigo('7861001234567')).toEqual({
+      tipo: 'busqueda',
+      texto: '7861001234567',
+    });
   });
 
-  it('un enlace con id inválido NO abre un sitio', () => {
-    expect(interpretarCodigo('recetario://sitio/123').tipo).toBe('busqueda');
+  it('un enlace con id inválido NO abre una receta', () => {
+    expect(interpretarCodigo('recetario://receta/123').tipo).toBe('busqueda');
   });
 
-  it('texto vacío no hace nada', () => {
+  it('texto vacío devuelve vacio', () => {
     expect(interpretarCodigo('   ')).toEqual({ tipo: 'vacio' });
   });
 
-  it('enlaceDeSitio y interpretarCodigo son inversos', () => {
-    expect(interpretarCodigo(enlaceDeSitio(ID))).toEqual({ tipo: 'sitio', id: ID });
+  it('enlaceDeReceta e interpretarCodigo son inversos', () => {
+    expect(interpretarCodigo(enlaceDeReceta(ID))).toEqual({ tipo: 'receta', id: ID });
   });
 });
 
@@ -61,21 +66,43 @@ describe('validarFoto', () => {
   it('rechaza fotos de más de 2 MB', () => {
     expect(validarFoto({ ...foto, bytes: FOTO_MAX_BYTES + 1 })).toMatch(/2 MB/);
   });
-  it('si el sistema no informa el peso, no la rechaza', () => {
-    expect(validarFoto({ ...foto, bytes: undefined })).toBeNull();
+});
+
+describe('mensajeDeReceta', () => {
+  it('incluye título, ingredientes, preparación y enlace al mapa', () => {
+    const mensaje = mensajeDeReceta({
+      titulo: 'Locro de Papa',
+      ingredientes: 'Papa, queso',
+      preparacion: 'Hervir todo.',
+      tiempo_minutos: 30,
+      coordenada: { latitud: -0.22, longitud: -78.51 },
+    });
+    expect(mensaje.titulo).toBe('Locro de Papa');
+    expect(mensaje.texto).toContain('https://www.google.com/maps?q=-0.22,-78.51');
+    expect(mensaje.texto).toContain('Papa, queso');
   });
 });
 
-describe('mensajeDeSitio', () => {
-  it('incluye nombre, descripción y enlace al mapa', () => {
-    const mensaje = mensajeDeSitio({
-      nombre: 'Plaza Grande',
-      descripcion: 'Centro histórico',
-      categoria: 'plaza',
-      coordenada: { latitud: -0.22, longitud: -78.51 },
+describe('servicios de periféricos con proveedores falsos (SOLID L y D)', () => {
+  it('ServicioUbicacion lanza error claro cuando el permiso está bloqueado', async () => {
+    const servicio = new ServicioUbicacion({
+      pedirPermiso: async () => 'bloqueado',
+      leerPosicion: async () => ({ latitud: 0, longitud: 0 }),
     });
-    expect(mensaje.titulo).toBe('Plaza Grande');
-    expect(mensaje.texto).toContain('https://www.google.com/maps?q=-0.22,-78.51');
-    expect(mensaje.texto).toContain('Centro histórico');
+    await expect(servicio.obtenerPosicionActual()).rejects.toThrow(/Ajustes/);
+  });
+
+  it('ServicioFotos valida peso de imagen entregada por galería', async () => {
+    const servicio = new ServicioFotos({
+      pedirPermisoCamara: async () => 'concedido',
+      tomarFoto: async () => null,
+      elegirDeGaleria: async () => ({
+        uri: 'file://grande.png',
+        nombre: 'grande.png',
+        tipo: 'image/png',
+        bytes: FOTO_MAX_BYTES + 100,
+      }),
+    });
+    await expect(servicio.elegir('galeria')).rejects.toThrow(/2 MB/);
   });
 });

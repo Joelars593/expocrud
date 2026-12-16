@@ -1,18 +1,21 @@
-// 4. formatoCompartir.ts
 import type { MensajeCompartido } from '../contratos';
+import type { Receta } from '@/module/recetas/recetas';
 
-interface SitioCompartible {
-  nombre: string;
-  descripcion: string;
-  categoria: string;
-  coordenada: { latitud: number; longitud: number };
-}
-
-export function mensajeDeSitio(sitio: SitioCompartible): MensajeCompartido {
-  const { latitud, longitud } = sitio.coordenada;
-  const enlaceMapa = `https://www.google.com/maps?q=${latitud},${longitud}`;
+export function mensajeDeReceta(
+  receta: Pick<Receta, 'titulo' | 'ingredientes' | 'preparacion' | 'tiempo_minutos' | 'coordenada'>,
+): MensajeCompartido {
+  const lineas = [
+    `${receta.titulo} (${receta.tiempo_minutos} min)`,
+    `Ingredientes: ${receta.ingredientes}`,
+    `Preparación: ${receta.preparacion}`,
+  ];
+  if (receta.coordenada) {
+    lineas.push(
+      `Ubicación: https://www.google.com/maps?q=${receta.coordenada.latitud},${receta.coordenada.longitud}`,
+    );
+  }
   return {
-    titulo: sitio.nombre,
-    texto: `${sitio.nombre} (${sitio.categoria})\n${sitio.descripcion}\nUbicación: ${enlaceMapa}`,
+    titulo: receta.titulo,
+    texto: lineas.join('\n'),
   };
 }
